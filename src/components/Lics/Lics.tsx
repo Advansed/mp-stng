@@ -135,6 +135,35 @@ function            AddLics(props:{ setPage, addLic }) {
     </>
 }
 
+function            canPayAdvance(d: { sum: number; advance?: number | string }) {
+    return d.sum > 0 || Number(d.advance) === 1
+}
+
+function            AccrualReceipt({ debts, total, money }: {
+    debts: { label: string; sum: number }[]
+    total: number
+    money: (n: number) => string
+}) {
+    return (
+        <IonCard className="pay-card">
+            <div className="pay-card-title">Начисления</div>
+            <div className="pay-receipt">
+                {debts.map((d, i) => (
+                    <div className="pay-receipt-row" key={`accrual-${i}`}>
+                        <span className="pay-receipt-label">{d.label}</span>
+                        <span className="pay-receipt-dots" aria-hidden="true" />
+                        <span className="pay-receipt-value">{money(d.sum)}</span>
+                    </div>
+                ))}
+                <div className="pay-receipt-total">
+                    <span>ИТОГО</span>
+                    <strong>{money(total)}</strong>
+                </div>
+            </div>
+        </IonCard>
+    )
+}
+
 function            Payments(props:{ item, setPage }){
     const item  = props.item
     const [ upd, setUpd ] = useState( 0 )
@@ -164,17 +193,7 @@ function            Payments(props:{ item, setPage }){
                 ) : null}
             </div>
 
-            <IonCard className="pay-card">
-                <div className="pay-card-title">Начисления</div>
-                <div className="pay-rows">
-                    {item.debts.map((d, i) => (
-                        <div className="pay-row" key={`debt-${i}`}>
-                            <span className="pay-row-label">{d.label}</span>
-                            <span className="pay-row-value">{money(d.sum)}</span>
-                        </div>
-                    ))}
-                </div>
-            </IonCard>
+            <AccrualReceipt debts={item.debts} total={item.sum} money={money} />
 
             <IonCard className="pay-card">
                 <div className="pay-card-title">
@@ -182,11 +201,7 @@ function            Payments(props:{ item, setPage }){
                 </div>
                 <div className="pay-rows">
                     {item.debts.map((d, i) => {
-                        const show = d.sum >= 0
-                            // d.pay > 0 ||
-                            // d.label === 'Газоснабжение природным газом' ||
-                            // d.label === 'Техническое обслуживание'
-                        if (!show) return null
+                        if (!canPayAdvance(d)) return null
                         return (
                             <div className="pay-row pay-row-input" key={`pay-${i}`}>
                                 <span className="pay-row-label">{d.label}</span>
@@ -262,17 +277,7 @@ function            PaymentsTO(props:{ item, setPage }){
                 ) : null}
             </div>
 
-            <IonCard className="pay-card">
-                <div className="pay-card-title">Начисления</div>
-                <div className="pay-rows">
-                    {item.debts.map((d, i) => (
-                        <div className="pay-row" key={`debt-to-${i}`}>
-                            <span className="pay-row-label">{d.label}</span>
-                            <span className="pay-row-value">{money(d.sum)}</span>
-                        </div>
-                    ))}
-                </div>
-            </IonCard>
+            <AccrualReceipt debts={item.debts} total={item.sum} money={money} />
 
             <IonCard className="pay-card">
                 <div className="pay-card-title">

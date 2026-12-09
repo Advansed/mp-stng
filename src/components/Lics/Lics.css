@@ -762,6 +762,65 @@ ion-card {
     gap: 10px;
 }
 
+.pay-receipt {
+    display: flex;
+    flex-direction: column;
+}
+
+.pay-receipt-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 8px 0;
+}
+
+.pay-receipt-label {
+    flex: 0 1 auto;
+    max-width: 62%;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ion-text-color);
+    line-height: 1.35;
+}
+
+.pay-receipt-dots {
+    flex: 1 1 auto;
+    min-width: 16px;
+    border-bottom: 1px dotted rgba(0, 0, 0, 0.35);
+    transform: translateY(-3px);
+}
+
+.pay-receipt-value {
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--main-color);
+    font-variant-numeric: tabular-nums;
+}
+
+.pay-receipt-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(0, 0, 0, 0.16);
+    color: var(--app-header);
+}
+
+.pay-receipt-total span {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.pay-receipt-total strong {
+    font-size: 16px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
 .pay-row {
     display: flex;
     align-items: center;

@@ -34,6 +34,7 @@ import { RouterSync } from './pages/RouterSync';
 import { getScreen } from './pages/screens';
 import { Apps } from './components/Apps';
 import { registerFcmToken, subscribeFcmTokenRefresh } from './utils/pushNotifications';
+import { Announcements } from './components/Announcements/Announcements';
 
 setupIonicReact();
 
@@ -133,6 +134,7 @@ const App: React.FC = () => {
         <ToastProvider>
           <IonReactRouter>
             <RouterSync />
+            {auth ? <Announcements /> : null}
             {auth ? <AuthenticatedApp /> : <GuestApp />}
           </IonReactRouter>
         </ToastProvider>

@@ -1,0 +1,22 @@
+.modal {
+  --width: min(420px, calc(100% - 32px));
+  --height: auto;
+  --border-radius: 16px;
+}
+
+.card {
+  padding: 20px 18px 16px;
+  background: var(--app-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.text {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--app-header);
+  white-space: pre-wrap;
+}

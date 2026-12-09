@@ -12,9 +12,9 @@ export interface LicCounter {
   tip: string;
   predIndice: number;
   predPeriod: string;
-  poverka: number;
+  poverka_date: string;
+  poverka_state?: number;
   p_text: string;
-  p_data: string;
   indice: number;
   period: string;
 }
@@ -24,6 +24,7 @@ interface Debt {
   label: string;
   sum: number;
   pay: number;
+  advance?: number;
 }
 
 export interface Lic {

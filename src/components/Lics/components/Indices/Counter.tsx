@@ -125,25 +125,28 @@ export const Counter: FC<CounterProps> = ({ info, item, setPage, setIndice }) =>
     setPage(9);
   };
 
+  const poverkaState = Number(info.poverka_state);
+  const poverkaDate = info.poverka_date || '';
+
   return (
     <>
       <div className="flex fl-space cl-prim">
         <div><b>{ info.name }</b></div>
       </div>
       
-      { info.poverka > 0 && (
+      { poverkaState > 0 && (
         <div className='borders'>
-          <div className={ "flex fl-space " + ( info.poverka === 3 ? "cl-red" : info.poverka === 2 ? "cl-green" : "cl-red1" ) }>
-            <div><b> { info.poverka === 1 ? "Истек срок поверки " : "Истекает срок поверки" } </b></div>
-            <div><b>{ info.p_data }</b></div>
+          <div className={ "flex fl-space " + ( poverkaState === 3 ? "cl-red" : poverkaState === 2 ? "cl-green" : "cl-red1" ) }>
+            <div><b> { poverkaState === 1 ? "Истек срок поверки " : "Истекает срок поверки" } </b></div>
+            <div><b>{ poverkaDate }</b></div>
           </div>
-          <div className={'mt-05 fs-08 '  + ( info.poverka === 3 ? "cl-red" : info.poverka === 2 ? "cl-green" : "cl-red1" )  }> { info.p_text } </div>
+          <div className={'mt-05 fs-08 '  + ( poverkaState === 3 ? "cl-red" : poverkaState === 2 ? "cl-green" : "cl-red1" )  }> { info.p_text } </div>
         </div>
       )}
-      { info.poverka === 0 && (
+      { poverkaState === 0 && (
           <div className={ "flex fl-space cl-green mt-05 ml-1" }>
             <div><b> Срок следующей поверки </b></div>
-            <div><b>{ info.p_data }</b></div>
+            <div><b>{ poverkaDate }</b></div>
           </div>
       )}
       

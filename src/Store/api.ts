@@ -35,7 +35,10 @@ export async function requestJson(
     const res = await fetch(url, init);
     if (options.timeoutMs && !res.ok) throw new Error('HTTP_REQUEST_FAILED');
     const data = await res.json();
-    console.log(`[API] ${name} response`, { status: res.status });
+    console.log(
+      `[API] ${name} response`,
+      name === 'getAccount' ? { status: res.status, data } : { status: res.status }
+    );
     return data;
   } catch (error) {
     console.error(`[API] ${name} request failed`);
