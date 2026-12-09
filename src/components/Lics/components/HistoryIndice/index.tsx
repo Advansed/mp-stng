@@ -17,12 +17,25 @@ interface CounterIndication {
   counterName?: string;
 }
 
+function formatIndicationDate(value: unknown): string {
+  if (value == null || value === '') return '—'
+  const raw = String(value).trim()
+  const dmy = raw.match(/^(\d{2})\.(\d{2})\.(\d{4})/)
+  if (dmy) return `${dmy[1]}.${dmy[2]}.${dmy[3]}`
+  const iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})/)
+  if (iso) return `${iso[3]}.${iso[2]}.${iso[1]}`
+  const normalized = raw.includes('T') ? raw : raw.replace(' ', 'T')
+  const date = new Date(normalized)
+  if (Number.isNaN(date.getTime())) return raw
+  return date.toLocaleDateString('ru-RU')
+}
+
 const IndicationItems: React.FC<{ info: CounterIndication[] }> = ({ info }) => {
   return (
     <>
       {info.map((indication, idx) => (
         <div className={styles.indicationItem} key={idx}>
-          <div className={"ml-1 " + styles.indicationDate}>{indication.date}</div>
+          <div className={"ml-1 " + styles.indicationDate}>{formatIndicationDate(indication.date)}</div>
           <div className={styles.indicationValue}>
             {new Intl.NumberFormat('ru-RU').format(indication.indication)}
           </div>
